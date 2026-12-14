@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArisanKita — trustless arisan on Stellar</title>
+<meta name="description" content="ArisanKita brings the Indonesian arisan (rotating savings group) on-chain with Soroban smart contracts: the contract holds the money, the organiser never touches it.">
+<style>
+  :root{
+    --bg:#f7f5ef; --card:#ffffff; --ink:#1c2b26; --muted:#5b6b63;
+    --green:#0e7a5f; --green-dark:#0a5c47; --gold:#e8a33d; --line:#e3ded2;
+    --red:#b3402e; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+  header{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;padding:44px 0 36px;margin-bottom:28px}
+  header .wrap{padding-bottom:0}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    padding:3px 12px;border-radius:999px;font-size:.8rem;letter-spacing:.02em}
+  h1{font-size:2.4rem;margin:14px 0 6px;line-height:1.15}
+  .tagline{font-size:1.12rem;opacity:.94;margin:0;max-width:640px}
+  h2{font-size:1.35rem;margin:34px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card h3{margin:0 0 6px;font-size:1.02rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .pain h3{color:var(--red)}
+  .fix h3{color:var(--green-dark)}
+  ol.steps{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px 16px 62px;position:relative}
+  ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:14px;
+    width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  ol.steps b{display:block;margin-bottom:2px}
+  ol.steps span{color:var(--muted);font-size:.95rem}
+  .live-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#c9c2b2;display:inline-block}
+  .dot.on{background:#1faa72;box-shadow:0 0 0 4px rgba(31,170,114,.18)}
+  .dot.off{background:var(--gold);box-shadow:0 0 0 4px rgba(232,163,61,.2)}
+  .live-note{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .kv .card{padding:16px}
+  .kv .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .kv .value{font-size:1.25rem;font-weight:700;margin-top:4px}
+  .kv .sub{color:var(--muted);font-size:.88rem;margin-top:2px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;font-size:.92rem}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  th{background:#fbf9f4;color:var(--muted);font-weight:600}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;word-break:break-all}
+  a{color:var(--green-dark)}
+  .members{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .members li{display:flex;justify-content:space-between;gap:10px;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.92rem}
+  .pill{font-size:.78rem;padding:2px 10px;border-radius:999px;background:#f1ead9;color:#7a5a16;white-space:nowrap}
+  .pill.ok{background:#e2f2ea;color:var(--green-dark)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  button{font:inherit;border-radius:10px;padding:12px 18px;border:1px solid var(--line);
+    background:#efece3;color:var(--muted);cursor:not-allowed}
+  .btn-link{display:inline-block;border-radius:10px;padding:12px 18px;background:var(--green);
+    color:#fff;text-decoration:none;font-weight:600}
+  .honest{background:#fdf6e7;border:1px solid #eed9a8;border-radius:var(--radius);padding:16px 18px}
+  .honest p{margin:0 0 8px}.honest p:last-child{margin:0}
+  footer{color:var(--muted);font-size:.88rem;margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">Build Your Bridge hackathon · DeFi &amp; Savings · Stellar testnet</span>
+    <h1>ArisanKita</h1>
+    <p class="tagline">The Indonesian <em>arisan</em> — a rotating savings group — without the trust problem.
+    A Soroban contract holds the money. The organiser never touches it.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <h2>Why arisan breaks</h2>
+  <p>Tens of millions of Indonesians join an arisan with family, colleagues, neighbours or online
+  WhatsApp groups. Every member pays a fixed amount each period, and one member takes the whole pot
+  each round. It runs on trust — and trust breaks:</p>
+  <div class="grid">
+    <div class="card pain"><h3>“Bandar arisan kabur”</h3>
+      <p>The organiser holds everyone’s money and disappears. Online arisan fraud is a recurring news story.</p></div>
+    <div class="card pain"><h3>Members stop paying</h3>
+      <p>After receiving the pot, some members “nunggak” — they stop paying their remaining rounds.</p></div>
+    <div class="card pain"><h3>Rigged draw, chat bookkeeping</h3>
+      <p>The draw (“kocok”) can be rigged by the organiser, and the records live in a chat thread.</p></div>
+  </div>
+
+  <h2>How ArisanKita fixes it</h2>
+  <div class="grid">
+    <div class="card fix"><h3>No bandar</h3>
+      <p>Funds only move by contract rules: contribute → payout to the round winner → collateral
+      returned after the last round.</p></div>
+    <div class="card fix"><h3>Dues fixed in Rupiah</h3>
+      <p>Each round’s dues are fixed in IDR and paid in a Stellar token (USDC or XLM). The token
+      amount is computed from oracle prices and locked when the round opens, with a staleness check.</p></div>
+    <div class="card fix"><h3>Collateral against “nunggak”</h3>
+      <p>Every member locks one round of dues when joining. Miss a payment and anyone can trigger the
+      payout after the deadline — the missing share comes from that member’s collateral. Defaults are
+      recorded on-chain.</p></div>
+    <div class="card fix"><h3>On-chain kocok</h3>
+      <p>The payout order is shuffled with the Soroban PRNG when the group starts, so nobody can rig it.</p></div>
+  </div>
+
+  <h2>How a group runs</h2>
+  <ol class="steps">
+    <li><b>Group created</b><span>Members, dues in Rupiah (e.g. Rp100.000), round length and payment token are set in the contract.</span></li>
+    <li><b>Everyone joins with collateral</b><span>Each member locks one round of dues. The group cannot start until everyone has joined.</span></li>
+    <li><b>Kocok on-chain</b><span>The organiser starts the group; the contract draws the payout order with its PRNG.</span></li>
+    <li><b>Contribute each round</b><span>Members pay the locked token amount for that round’s Rupiah dues.</span></li>
+    <li><b>Payout, even if someone is late</b><span>When everyone paid — or after the deadline — anyone can trigger the payout. A missing share is covered from the late member’s collateral and the default is recorded.</span></li>
+    <li><b>Collateral back</b><span>After the last round, members withdraw whatever collateral remains.</span></li>
+  </ol>
+
+  <h2>Demo group on Stellar testnet</h2>
+  <div class="live-head">
+    <span class="dot" id="live-dot"></span>
+    <strong id="live-title">Checking testnet…</strong>
+  </div>
+  <p class="live-note" id="live-note">Reading the demo contract from the Soroban testnet RPC.</p>
+
+  <div class="kv">
+    <div class="card"><div class="label">Group status</div>
+      <div class="value" id="v-status">Open</div>
+      <div class="sub" id="v-status-sub">Deployed 8 Dec 2026 · waiting for members to join</div></div>
+    <div class="card"><div class="label">Dues per round</div>
+      <div class="value" id="v-dues">Rp100.000</div>
+      <div class="sub" id="v-dues-sub">3 members · 1-week rounds · paid in XLM</div></div>
+    <div class="card"><div class="label">One contribution right now</div>
+      <div class="value" id="v-quote">≈ 48.86 XLM</div>
+      <div class="sub" id="v-quote-sub">Historical quote at deployment, 8 Dec 2026</div></div>
+    <div class="card"><div class="label">Payout order (kocok)</div>
+      <div class="value" id="v-order">Not drawn yet</div>
+      <div class="sub">Drawn on-chain when the group starts</div></div>
+  </div>
+
+  <h2>Members</h2>
+  <ul class="members" id="members">
+    <li><code>GCPJ…BQCGX</code><span class="pill">collateral not locked yet</span></li>
+    <li><code>GCT2…B6F</code><span class="pill">collateral not locked yet</span></li>
+    <li><code>GBKE…6GU</code><span class="pill">collateral not locked yet</span></li>
+  </ul>
+  <p class="live-note" style="margin-top:10px">Demo members are testnet accounts created for the hackathon demo.</p>
+
+  <h2>Contracts</h2>
+  <table>
+    <tr><th>Contract</th><th>Testnet ID</th></tr>
+    <tr>
+      <td><strong>arisan-contract</strong><br>Demo group: 3 members, Rp100.000/round, XLM, 1-week rounds</td>
+      <td><code>CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q</code><br>
+      <a href="https://stellar.expert/explorer/testnet/contract/CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q">View on stellar.expert ↗</a></td>
+    </tr>
+    <tr>
+      <td><strong>idr-rate-adapter</strong><br>SEP-40 USD-per-IDR reference feed (see honest note below)</td>
+      <td><code>CACRJAIYEN6E6CEYRVKPLGVNDJMCU7HPE7SYPQXWI4QKG74SAR4PC6Z4</code><br>
+      <a href="https://stellar.expert/explorer/testnet/contract/CACRJAIYEN6E6CEYRVKPLGVNDJMCU7HPE7SYPQXWI4QKG74SAR4PC6Z4">View on stellar.expert ↗</a></td>
+    </tr>
+    <tr>
+      <td><strong>Reflector oracle</strong><br>USD price of XLM (testnet CEX/DEX feed)</td>
+      <td><code>CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63</code><br>
+      <a href="https://stellar.expert/explorer/testnet/contract/CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63">View on stellar.expert ↗</a></td>
+    </tr>
+  </table>
+
+  <div class="cta">
+    <a class="btn-link" href="https://github.com/herdin72/arisan-kita">Source code on GitHub</a>
+    <button type="button" disabled title="Roadmap — not built yet">Join with passkey (fingerprint) — roadmap</button>
+    <button type="button" disabled title="Roadmap — not built yet">Create your own group — roadmap</button>
+  </div>
+
+  <h2>Honest status</h2>
+  <div class="honest">
+    <p><strong>What works today:</strong> both contracts are deployed on Stellar testnet (8 Dec 2026)
+    and covered by 11 passing tests — a full cycle where everyone pays, a default covered by
+    collateral, a short pot when collateral runs out, organiser-auth and stale-price guards.
+    This page reads the demo group’s state from testnet when the RPC is reachable.</p>
+    <p><strong>What is not built yet:</strong> passkey (fingerprint) login, joining/paying from this
+    page, and a factory contract for creating your own group. Those buttons above are labelled
+    roadmap on purpose — nothing here pretends to transact.</p>
+    <p><strong>About the Rupiah price:</strong> Reflector’s FX feed on testnet does not list IDR
+    (checked 5 Dec 2026), so ArisanKita uses a small <code>idr-rate-adapter</code> contract exposing
+    the same SEP-40 interface. An updater posts the reference USD/IDR rate and each update may move
+    it by at most 5%. The arisan contract only depends on the SEP-40 interface, so the adapter can
+    be swapped for Reflector FX as soon as IDR is listed. Because the demo’s rate is posted manually,
+    <code>quote()</code> rejects it once it is older than one hour — the page says so instead of
+    showing a stale number as live.</p>
+  </div>
+
+  <footer>
+    ArisanKita by Herdin Mursyidan (Indonesia) · Build Your Bridge hackathon (Rise In × Stellar),
+    DeFi &amp; Savings track · Testnet only — no real funds.
+  </footer>
+</div>
+
+<script type="module">
+// Read-only live check of the demo group via Soroban testnet RPC (simulate only,
+// nothing is signed or submitted). If anything fails, the page keeps the
+// historical deployment figures already in the HTML and labels them as such.
+const ARISAN = 'CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q';
+const ADAPTER = 'CACRJAIYEN6E6CEYRVKPLGVNDJMCU7HPE7SYPQXWI4QKG74SAR4PC6Z4';
+const MEMBERS = [
+  'GCPJZMBDPN4BB5PRXMINDJNQO6Q57FCR4ICOYUAFZRQOQVJFODUBQCGX',
+  'GCT23E3SZXUDGHYIZHMKRVUBZEHYDTFUXPAMOZXLX3BBQQYMWTBUOD6F',
+  'GBKE466GVU2ROOXGVO4Q4VLZJNIBRPADOC4BEJEKZ6DVVU36V6ZAFCGU',
+];
+const $ = (id) => document.getElementById(id);
+const short = (a) => a.slice(0, 4) + '…' + a.slice(-4);
+const withTimeout = (p, ms) => Promise.race([
+  p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)),
+]);
+
+function markHistorical(reason) {
+  $('live-dot').className = 'dot off';
+  $('live-title').textContent = 'Historical deployment data (8 Dec 2026)';
+  $('live-note').textContent = reason +
+    ' Figures below are from deployment day, not live. Contract IDs and explorer links are still valid.';
+}
+
+try {
+  const sdk = await withTimeout(
+    import('https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14/+esm'), 10000);
+  const { rpc, Contract, TransactionBuilder, Networks, Account, Address, scValToNative, xdr } = sdk;
+  const server = new rpc.Server('https://soroban-testnet.stellar.org');
+  const src = new Account(MEMBERS[0], '0');
+
+  async function read(id, fn, ...args) {
+    const tx = new TransactionBuilder(src, { fee: '100', networkPassphrase: Networks.TESTNET })
+      .addOperation(new Contract(id).call(fn, ...args)).setTimeout(30).build();
+    const sim = await withTimeout(server.simulateTransaction(tx), 10000);
+    if (sim.error) throw new Error(String(sim.error));
+    return scValToNative(sim.result.retval);
+  }
+
+  const [status, config, order] = await Promise.all([
+    read(ARISAN, 'status'), read(ARISAN, 'config'), read(ARISAN, 'order'),
+  ]);
+
+  const now = new Date();
+  $('live-dot').className = 'dot on';
+  $('live-title').textContent = 'Live from Stellar testnet';
+  $('live-note').textContent = 'Read just now (' +
+    now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) +
+    ') from the Soroban testnet RPC via read-only simulation. Nothing was signed or submitted.';
+
+  const statusName = Array.isArray(status) ? status[0] : String(status);
+  $('v-status').textContent = statusName;
+  $('v-status-sub').textContent = statusName === 'Open'
+    ? 'Waiting for members to join and lock collateral'
+    : statusName === 'Active' ? 'Rounds are running' : 'All rounds finished';
+  $('v-dues').textContent = 'Rp' + Number(config.contribution_idr).toLocaleString('id-ID');
+  $('v-dues-sub').textContent = config.members.length + ' members · ' +
+    Math.round(Number(config.period) / 86400) + '-day rounds · paid in ' + config.token_symbol;
+  if (order.length) {
+    $('v-order').textContent = order.map(short).join(' → ');
+  }
+
+  // Collateral per member tells us who has actually joined.
+  const collaterals = await Promise.all(MEMBERS.map((m) =>
+    read(ARISAN, 'collateral', new Address(m).toScVal()).catch(() => null)));
+  $('members').innerHTML = MEMBERS.map((m, i) => {
+    const c = collaterals[i];
+    const joined = c !== null && BigInt(c) > 0n;
+    const label = c === null ? 'join state unreadable'
+      : joined ? 'collateral locked: ' + (Number(c) / 1e7).toFixed(2) + ' XLM'
+      : 'collateral not locked yet';
+    return '<li><code>' + short(m) + '</code><span class="pill' + (joined ? ' ok' : '') +
+      '">' + label + '</span></li>';
+  }).join('');
+
+  // quote() honestly fails when the manually posted IDR rate is stale.
+  try {
+    const q = await read(ARISAN, 'quote');
+    $('v-quote').textContent = '≈ ' + (Number(q) / 1e7).toFixed(2) + ' XLM';
+    $('v-quote-sub').textContent = 'Live quote() from the contract, oracle prices within the last hour';
+  } catch (e) {
+    let rateNote = '';
+    try {
+      const p = await read(ADAPTER, 'lastprice',
+        xdr.ScVal.scvVec([xdr.ScVal.scvSymbol('Other'), xdr.ScVal.scvSymbol('IDR')]));
+      const posted = new Date(Number(p.timestamp) * 1000);
+      const idrPerUsd = Math.round(1 / (Number(p.price) / 1e14));
+      rateNote = ' Last posted rate: ≈ Rp' + idrPerUsd.toLocaleString('id-ID') +
+        '/USD on ' + posted.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '.';
+    } catch (_) { /* adapter read is best-effort */ }
+    $('v-quote').textContent = '≈ 48.86 XLM';
+    $('v-quote-sub').textContent =
+      'Historical quote at deployment (8 Dec 2026). Live quote() currently rejects the ' +
+      'manually posted IDR rate as stale (max age 1 hour) — by design.' + rateNote;
+  }
+} catch (e) {
+  markHistorical('Live testnet check unavailable right now (' +
+    String(e && e.message || e).slice(0, 80) + ').');
+}
+</script>
+</body>
+</html>

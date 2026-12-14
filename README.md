@@ -3,7 +3,9 @@
 **ArisanKita** brings the Indonesian *arisan* (a rotating savings group) on-chain with **Soroban** smart contracts.
 Built for the **Build Your Bridge** hackathon (Rise In × Stellar), **DeFi & Savings** track.
 
-> Status: smart contracts working and deployed on **Stellar testnet**. Web app (passkey login, Indonesian UI) is in progress.
+> Status: smart contracts working and deployed on **Stellar testnet**, plus a simple read-only
+> web page ([`docs/index.html`](docs/index.html)) that shows the demo group’s live testnet state.
+> Passkey login and transacting from the web UI are roadmap, not built yet.
 
 ## The problem
 
@@ -25,12 +27,12 @@ A Soroban contract holds the money and enforces the rules. The organiser never t
 | **Collateral** | Every member locks one round of dues when joining. If someone misses a payment, anyone can trigger the payout after the deadline and the missing share is taken from that member's collateral. |
 | **On-chain reputation** | Defaults are recorded per member. |
 | **No bandar** | Funds only move by contract rules: contribute → payout to the round winner → collateral returned after the last round. |
-| **Passkey login** *(in progress)* | Members sign with fingerprint/face through a Passkey Kit smart wallet — no seed phrase, no browser extension. |
+| **Passkey login** *(roadmap)* | Planned: members sign with fingerprint/face through a Passkey Kit smart wallet — no seed phrase, no browser extension. Not built yet; the web page labels it roadmap instead of faking a button. |
 
 ## Stellar ecosystem tools
 
 - **Reflector oracle** — USD price of the payment token (USDC or XLM), from the Reflector testnet CEX/DEX feed `CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63`.
-- **Passkey Kit** — biometric smart-wallet login for the web app (in progress).
+- **Passkey Kit** — biometric smart-wallet login, planned for the web app (roadmap, not integrated yet).
 
 ### Honest note about the IDR price
 
@@ -68,6 +70,27 @@ Deployed 8 Dec 2026 with [`scripts/deploy-testnet.mjs`](scripts/deploy-testnet.m
 Right after deployment, `quote()` on the demo group returned `488587376` stroops (≈ 48.86 XLM for Rp100.000), reading the live Reflector XLM price and the adapter's IDR rate.
 Note: the adapter's price is a manually posted reference rate; `quote()` rejects it once it is older than `max_price_age` (1 hour in the demo).
 
+## Web UI
+
+[`docs/index.html`](docs/index.html) is a single static page (vanilla HTML/CSS/JS, no build step),
+ready for GitHub Pages from the `docs/` folder. It explains the problem and the flow, and reads the
+demo group’s state (`status`, `config`, `order`, per-member `collateral`, `quote`) live from the
+Soroban testnet RPC using read-only simulation — nothing is signed or submitted.
+
+Honesty rules built into the page:
+
+- If the RPC or the Stellar SDK CDN is unreachable, it falls back to the 8 Dec 2026 deployment
+  figures and labels them **historical**, never live.
+- `quote()` rejects the manually posted IDR rate once it is older than one hour, so outside that
+  window the page shows the historical deployment quote (≈ 48.86 XLM) and says why, including the
+  last posted rate and date.
+- Join/pay/create-group actions are disabled buttons labelled **roadmap**. The page does not
+  pretend passkey login or in-page transactions exist.
+
+To publish it: GitHub repo **Settings → Pages → Deploy from a branch → `main` / `docs`**, then the
+page is served at `https://herdin72.github.io/arisan-kita/`. It also works opened as a local file,
+except the live testnet read needs internet access.
+
 ## Build & test
 
 Requirements: Rust (with the `wasm32v1-none` target) and [stellar-cli](https://developers.stellar.org/docs/tools/cli) (built and tested with v30.0.1, soroban-sdk 30).
@@ -88,7 +111,8 @@ Tests use a mock Reflector oracle and a Stellar Asset Contract and cover: a full
 
 - [x] Arisan contract + IDR adapter, tests
 - [x] Testnet deployment
-- [ ] Web app (mobile-first, Indonesian UI): create group, invite link, pay, payout, round status
+- [x] Simple web page (read-only): problem, flow, live demo-group state from testnet RPC, explorer links
+- [ ] Web app transactions: create group, invite link, join/pay/payout from the UI
 - [ ] Passkey Kit login with sponsored fees (members need no XLM)
 - [ ] Factory contract so anyone can create a group from the web app
 - [ ] Demo video
