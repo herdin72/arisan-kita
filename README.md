@@ -4,8 +4,11 @@
 Built for the **Build Your Bridge** hackathon (Rise In × Stellar), **DeFi & Savings** track.
 
 > Status: smart contracts working and deployed on **Stellar testnet**, plus a simple read-only
-> web page ([`docs/index.html`](docs/index.html)) that shows the demo group’s live testnet state.
+> web page ([`docs/index.html`](docs/index.html), live at https://herdin72.github.io/arisan-kita/)
+> that shows the demo group’s live testnet state.
 > Passkey login and transacting from the web UI are roadmap, not built yet.
+>
+> **Demo video (2:32, full cycle on testnet):** https://youtu.be/IdHczyyOeUQ
 
 ## The problem
 
@@ -65,10 +68,18 @@ Deployed 8 Dec 2026 with [`scripts/deploy-testnet.mjs`](scripts/deploy-testnet.m
 | Contract | Testnet ID |
 |---|---|
 | `idr-rate-adapter` | [`CACRJAIYEN6E6CEYRVKPLGVNDJMCU7HPE7SYPQXWI4QKG74SAR4PC6Z4`](https://stellar.expert/explorer/testnet/contract/CACRJAIYEN6E6CEYRVKPLGVNDJMCU7HPE7SYPQXWI4QKG74SAR4PC6Z4) |
-| `arisan-contract` (demo group: 3 members, Rp100.000/round, paid in XLM, 1-week rounds) | [`CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q`](https://stellar.expert/explorer/testnet/contract/CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q) |
+| `arisan-contract` (first demo group: 3 members, Rp100.000/round, paid in XLM, 1-week rounds) | [`CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q`](https://stellar.expert/explorer/testnet/contract/CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q) |
+| `arisan-contract` (completed demo group, 16 Dec 2026: full 3-round cycle, status `Done`) | [`CCRFOP4FDAVKXSNC3NY4IKL5JQ6JTUGNE53HNJM6OUBOSBXKG6PBAV25`](https://stellar.expert/explorer/testnet/contract/CCRFOP4FDAVKXSNC3NY4IKL5JQ6JTUGNE53HNJM6OUBOSBXKG6PBAV25) |
 
 Right after deployment, `quote()` on the demo group returned `488587376` stroops (≈ 48.86 XLM for Rp100.000), reading the live Reflector XLM price and the adapter's IDR rate.
 Note: the adapter's price is a manually posted reference rate; `quote()` rejects it once it is older than `max_price_age` (1 hour in the demo).
+
+On 16 Dec 2026 a second demo group ran the **full cycle live on testnet** (3 members,
+Rp100.000/round, 75-second rounds, ≈46.18 XLM per contribution): everyone joined with
+collateral, the kocok order was drawn on-chain, round 1 paid out, in round 2 one member
+skipped and the payout was covered from that member's collateral (default recorded
+on-chain), round 3 completed with status `Done`, and the other members withdrew their
+collateral in full. The demo video above shows this run.
 
 ## Web UI
 
@@ -115,7 +126,7 @@ Tests use a mock Reflector oracle and a Stellar Asset Contract and cover: a full
 - [ ] Web app transactions: create group, invite link, join/pay/payout from the UI
 - [ ] Passkey Kit login with sponsored fees (members need no XLM)
 - [ ] Factory contract so anyone can create a group from the web app
-- [ ] Demo video
+- [x] Demo video (https://youtu.be/IdHczyyOeUQ)
 
 More design notes: [`docs/DESIGN.md`](docs/DESIGN.md).
 

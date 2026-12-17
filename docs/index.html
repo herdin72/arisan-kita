@@ -126,24 +126,24 @@
 
   <div class="kv">
     <div class="card"><div class="label">Group status</div>
-      <div class="value" id="v-status">Open</div>
-      <div class="sub" id="v-status-sub">Deployed 8 Dec 2026 · waiting for members to join</div></div>
+      <div class="value" id="v-status">Done</div>
+      <div class="sub" id="v-status-sub">Full 3-round cycle completed 16 Dec 2026 · one missed payment covered by collateral</div></div>
     <div class="card"><div class="label">Dues per round</div>
       <div class="value" id="v-dues">Rp100.000</div>
-      <div class="sub" id="v-dues-sub">3 members · 1-week rounds · paid in XLM</div></div>
+      <div class="sub" id="v-dues-sub">3 members · 75-second demo rounds · paid in XLM</div></div>
     <div class="card"><div class="label">One contribution right now</div>
-      <div class="value" id="v-quote">≈ 48.86 XLM</div>
-      <div class="sub" id="v-quote-sub">Historical quote at deployment, 8 Dec 2026</div></div>
+      <div class="value" id="v-quote">≈ 46.18 XLM</div>
+      <div class="sub" id="v-quote-sub">Quote during the completed demo run, 16 Dec 2026</div></div>
     <div class="card"><div class="label">Payout order (kocok)</div>
-      <div class="value" id="v-order">Not drawn yet</div>
-      <div class="sub">Drawn on-chain when the group starts</div></div>
+      <div class="value" id="v-order">GARO…IAX2 → GCPJ…BQCGX → GB4P…SU3G</div>
+      <div class="sub">Drawn on-chain by the contract (kocok)</div></div>
   </div>
 
   <h2>Members</h2>
   <ul class="members" id="members">
-    <li><code>GCPJ…BQCGX</code><span class="pill">collateral not locked yet</span></li>
-    <li><code>GCT2…B6F</code><span class="pill">collateral not locked yet</span></li>
-    <li><code>GBKE…6GU</code><span class="pill">collateral not locked yet</span></li>
+    <li><code>GCPJ…BQCGX</code><span class="pill ok">organiser · collateral withdrawn in full</span></li>
+    <li><code>GB4P…SU3G</code><span class="pill ok">collateral withdrawn in full</span></li>
+    <li><code>GARO…IAX2</code><span class="pill">missed round 2 · collateral covered it, default recorded</span></li>
   </ul>
   <p class="live-note" style="margin-top:10px">Demo members are testnet accounts created for the hackathon demo.</p>
 
@@ -151,9 +151,9 @@
   <table>
     <tr><th>Contract</th><th>Testnet ID</th></tr>
     <tr>
-      <td><strong>arisan-contract</strong><br>Demo group: 3 members, Rp100.000/round, XLM, 1-week rounds</td>
-      <td><code>CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q</code><br>
-      <a href="https://stellar.expert/explorer/testnet/contract/CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q">View on stellar.expert ↗</a></td>
+      <td><strong>arisan-contract</strong><br>Completed demo group (16 Dec 2026): 3 members, Rp100.000/round, XLM, status Done</td>
+      <td><code>CCRFOP4FDAVKXSNC3NY4IKL5JQ6JTUGNE53HNJM6OUBOSBXKG6PBAV25</code><br>
+      <a href="https://stellar.expert/explorer/testnet/contract/CCRFOP4FDAVKXSNC3NY4IKL5JQ6JTUGNE53HNJM6OUBOSBXKG6PBAV25">View on stellar.expert ↗</a></td>
     </tr>
     <tr>
       <td><strong>idr-rate-adapter</strong><br>SEP-40 USD-per-IDR reference feed (see honest note below)</td>
@@ -168,6 +168,7 @@
   </table>
 
   <div class="cta">
+    <a class="btn-link" href="https://youtu.be/IdHczyyOeUQ">Watch the demo video</a>
     <a class="btn-link" href="https://github.com/herdin72/arisan-kita">Source code on GitHub</a>
     <button type="button" disabled title="Roadmap — not built yet">Join with passkey (fingerprint) — roadmap</button>
     <button type="button" disabled title="Roadmap — not built yet">Create your own group — roadmap</button>
@@ -175,10 +176,12 @@
 
   <h2>Honest status</h2>
   <div class="honest">
-    <p><strong>What works today:</strong> both contracts are deployed on Stellar testnet (8 Dec 2026)
-    and covered by 11 passing tests — a full cycle where everyone pays, a default covered by
-    collateral, a short pot when collateral runs out, organiser-auth and stale-price guards.
-    This page reads the demo group’s state from testnet when the RPC is reachable.</p>
+    <p><strong>What works today:</strong> both contracts are deployed on Stellar testnet and
+    covered by 11 passing tests. On 16 Dec 2026 a demo group ran the full cycle live on
+    testnet: join with collateral, on-chain kocok, three payouts, one missed payment covered
+    by that member’s collateral with the default recorded on-chain, status Done, and the
+    other members’ collateral withdrawn in full. This page reads that group’s state from
+    testnet when the RPC is reachable.</p>
     <p><strong>What is not built yet:</strong> passkey (fingerprint) login, joining/paying from this
     page, and a factory contract for creating your own group. Those buttons above are labelled
     roadmap on purpose — nothing here pretends to transact.</p>
@@ -201,12 +204,12 @@
 // Read-only live check of the demo group via Soroban testnet RPC (simulate only,
 // nothing is signed or submitted). If anything fails, the page keeps the
 // historical deployment figures already in the HTML and labels them as such.
-const ARISAN = 'CAOK3IFC66P6RLKQZ7RESM7LMUTBBGAMEPC5KJRWVWFQD5HJJ2ZK5Q4Q';
+const ARISAN = 'CCRFOP4FDAVKXSNC3NY4IKL5JQ6JTUGNE53HNJM6OUBOSBXKG6PBAV25';
 const ADAPTER = 'CACRJAIYEN6E6CEYRVKPLGVNDJMCU7HPE7SYPQXWI4QKG74SAR4PC6Z4';
 const MEMBERS = [
   'GCPJZMBDPN4BB5PRXMINDJNQO6Q57FCR4ICOYUAFZRQOQVJFODUBQCGX',
-  'GCT23E3SZXUDGHYIZHMKRVUBZEHYDTFUXPAMOZXLX3BBQQYMWTBUOD6F',
-  'GBKE466GVU2ROOXGVO4Q4VLZJNIBRPADOC4BEJEKZ6DVVU36V6ZAFCGU',
+  'GB4PGPMIGGIGSAAU2RF27TTL4M72TP27DB52KEFG2S5QJCE5K52XSU3G',
+  'GAROCA3ADQJSUFSZICFR4ZUPJC4LQO6ZTIJA66T6JVV54YSJEY7KIAX2',
 ];
 const $ = (id) => document.getElementById(id);
 const short = (a) => a.slice(0, 4) + '…' + a.slice(-4);
@@ -216,9 +219,9 @@ const withTimeout = (p, ms) => Promise.race([
 
 function markHistorical(reason) {
   $('live-dot').className = 'dot off';
-  $('live-title').textContent = 'Historical deployment data (8 Dec 2026)';
+  $('live-title').textContent = 'Completed demo run data (16 Dec 2026)';
   $('live-note').textContent = reason +
-    ' Figures below are from deployment day, not live. Contract IDs and explorer links are still valid.';
+    ' Figures below are from the completed 16 Dec 2026 demo run, not live. Contract IDs and explorer links are still valid.';
 }
 
 try {
@@ -253,8 +256,11 @@ try {
     ? 'Waiting for members to join and lock collateral'
     : statusName === 'Active' ? 'Rounds are running' : 'All rounds finished';
   $('v-dues').textContent = 'Rp' + Number(config.contribution_idr).toLocaleString('id-ID');
+  const periodSec = Number(config.period);
+  const periodText = periodSec < 86400 ? periodSec + '-second demo rounds'
+    : Math.round(periodSec / 86400) + '-day rounds';
   $('v-dues-sub').textContent = config.members.length + ' members · ' +
-    Math.round(Number(config.period) / 86400) + '-day rounds · paid in ' + config.token_symbol;
+    periodText + ' · paid in ' + config.token_symbol;
   if (order.length) {
     $('v-order').textContent = order.map(short).join(' → ');
   }
@@ -262,13 +268,18 @@ try {
   // Collateral per member tells us who has actually joined.
   const collaterals = await Promise.all(MEMBERS.map((m) =>
     read(ARISAN, 'collateral', new Address(m).toScVal()).catch(() => null)));
+  const defaults = await Promise.all(MEMBERS.map((m) =>
+    read(ARISAN, 'defaults', new Address(m).toScVal()).catch(() => null)));
   $('members').innerHTML = MEMBERS.map((m, i) => {
     const c = collaterals[i];
-    const joined = c !== null && BigInt(c) > 0n;
+    const d = defaults[i] === null ? 0 : Number(defaults[i]);
+    const locked = c !== null && BigInt(c) > 0n;
     const label = c === null ? 'join state unreadable'
-      : joined ? 'collateral locked: ' + (Number(c) / 1e7).toFixed(2) + ' XLM'
+      : d > 0 ? 'missed a payment · collateral covered it, default recorded'
+      : locked ? 'collateral locked: ' + (Number(c) / 1e7).toFixed(2) + ' XLM'
+      : statusName === 'Done' ? 'collateral withdrawn in full'
       : 'collateral not locked yet';
-    return '<li><code>' + short(m) + '</code><span class="pill' + (joined ? ' ok' : '') +
+    return '<li><code>' + short(m) + '</code><span class="pill' + ((locked || (statusName === 'Done' && d === 0)) ? ' ok' : '') +
       '">' + label + '</span></li>';
   }).join('');
 
@@ -287,9 +298,9 @@ try {
       rateNote = ' Last posted rate: ≈ Rp' + idrPerUsd.toLocaleString('id-ID') +
         '/USD on ' + posted.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '.';
     } catch (_) { /* adapter read is best-effort */ }
-    $('v-quote').textContent = '≈ 48.86 XLM';
+    $('v-quote').textContent = '≈ 46.18 XLM';
     $('v-quote-sub').textContent =
-      'Historical quote at deployment (8 Dec 2026). Live quote() currently rejects the ' +
+      'Quote during the completed demo run (16 Dec 2026). Live quote() currently rejects the ' +
       'manually posted IDR rate as stale (max age 1 hour) — by design.' + rateNote;
   }
 } catch (e) {
